@@ -95,10 +95,11 @@ public class SinaCookieClient {
 
             String waitEncrypt = preLoginRsp.getServertime() + "\t" + preLoginRsp.getNonce() + "\n" + password;
 
-            String encryptPassword = DigestUtilPlus.RSA.encryptECBPKCS1Padding(
+            String encryptPassword = DigestUtilPlus.RSA.encrypt(
+                    DigestUtilPlus.CipherTrans.ECB_PKCS1Padding,
                     waitEncrypt.getBytes(),
-                    new BigInteger(preLoginRsp.getPubkey(), 16),
-                    new BigInteger("10001", 16),
+                    preLoginRsp.getPubkey().getBytes(),
+                    "10001".getBytes(),
                     Boolean.FALSE);
             URI loginUri = new URIBuilder("http://login.sina.com.cn/sso/login.php")
                     .addParameter("entry", "sso")
